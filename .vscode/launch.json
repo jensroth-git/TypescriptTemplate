@@ -1,0 +1,99 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Debug: tsx (src/index.ts)",
+			"type": "node",
+			"request": "launch",
+			"runtimeExecutable": "node",
+			"runtimeArgs": ["--import=tsx"],
+			"program": "${workspaceFolder}/src/index.ts",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"internalConsoleOptions": "neverOpen",
+			"skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+		},
+		{
+			"name": "Debug: tsx (current file)",
+			"type": "node",
+			"request": "launch",
+			"runtimeExecutable": "node",
+			"runtimeArgs": ["--import=tsx"],
+			"program": "${file}",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"internalConsoleOptions": "neverOpen",
+			"skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+		},
+		{
+			"name": "Debug: node strip-types (src/index.ts)",
+			"type": "node",
+			"request": "launch",
+			"runtimeExecutable": "node",
+			"runtimeArgs": ["--experimental-strip-types", "--no-warnings"],
+			"program": "${workspaceFolder}/src/index.ts",
+			"cwd": "${workspaceFolder}",
+			"console": "integratedTerminal",
+			"internalConsoleOptions": "neverOpen",
+			"skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+		},
+		{
+			"name": "Debug: compiled (dist/index.js)",
+			"type": "node",
+			"request": "launch",
+			"preLaunchTask": "npm: build",
+			"program": "${workspaceFolder}/dist/index.js",
+			"cwd": "${workspaceFolder}",
+			"sourceMaps": true,
+			"outFiles": ["${workspaceFolder}/dist/**/*.js"],
+			"console": "integratedTerminal",
+			"internalConsoleOptions": "neverOpen",
+			"skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+		},
+		{
+			"name": "Debug: Vitest (all tests)",
+			"type": "node",
+			"request": "launch",
+			"program": "${workspaceFolder}/node_modules/vitest/vitest.mjs",
+			"args": ["run"],
+			"cwd": "${workspaceFolder}",
+			"autoAttachChildProcesses": true,
+			"smartStep": true,
+			"console": "integratedTerminal",
+			"internalConsoleOptions": "neverOpen",
+			"skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+		},
+		{
+			"name": "Debug: Vitest (current file)",
+			"type": "node",
+			"request": "launch",
+			"program": "${workspaceFolder}/node_modules/vitest/vitest.mjs",
+			"args": ["run", "${relativeFile}"],
+			"cwd": "${workspaceFolder}",
+			"autoAttachChildProcesses": true,
+			"smartStep": true,
+			"console": "integratedTerminal",
+			"internalConsoleOptions": "neverOpen",
+			"skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+		},
+		{
+			"name": "Debug: Bun (src/index.ts)",
+			"type": "bun",
+			"request": "launch",
+			"program": "${workspaceFolder}/src/index.ts",
+			"cwd": "${workspaceFolder}",
+			"stopOnEntry": false,
+			"watchMode": false,
+			"internalConsoleOptions": "neverOpen"
+		},
+		{
+			"name": "Attach: Node (port 9229)",
+			"type": "node",
+			"request": "attach",
+			"port": 9229,
+			"restart": true,
+			"cwd": "${workspaceFolder}",
+			"skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+		}
+	]
+}
